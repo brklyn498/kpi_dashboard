@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPI Mindmap | Рақамли Технологиялар Вазирлиги</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Password Modal Styles */
+        .password-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .password-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .password-modal {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 48px;
+            text-align: center;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .password-modal .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 2rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .password-modal h2 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .password-modal p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 32px;
+        }
+
+        .password-input-group {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .password-input-group input {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 1.1rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            text-align: center;
+            letter-spacing: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .password-input-group input:focus {
+            outline: none;
+            border-color: #6366f1;
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .password-input-group input::placeholder {
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .password-modal button {
+            width: 100%;
+            padding: 16px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .password-modal button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .password-error {
+            color: #f87171;
+            font-size: 0.85rem;
+            margin-top: 16px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .password-error.visible {
+            opacity: 1;
+        }
+
+        .app-content {
+            display: none;
+        }
+
+        .app-content.visible {
+            display: block;
+        }
+    </style>
+</head>
+
+<body class="light-theme">
+
+    <!-- Password Protection Overlay -->
+    <div id="password-overlay" class="password-overlay">
+        <div class="password-modal">
+            <div class="logo">🔐</div>
+            <h2>KPI Dashboard</h2>
+            <p>Тизимга кириш учун паролни киритинг</p>
+            <form id="password-form">
+                <div class="password-input-group">
+                    <input type="password" id="password-input" placeholder="••••" maxlength="10" autocomplete="off">
+                </div>
+                <button type="submit">Кириш</button>
+            </form>
+            <div id="password-error" class="password-error">Нотўғри парол. Қайта уриниб кўринг.</div>
+        </div>
+    </div>
+
+    <!-- Main App Content -->
+    <div id="app-content" class="app-content">
+        <div class="mindmap-container">
+            <header class="app-header">
+                <div class="header-content">
+                    <div class="logo-circle">UZ</div>
+                    <div class="title-group">
+                        <h1>KPI Стратегик Харитаси</h1>
+                        <p>KPI Dashboard & Delegation v2.5</p>
+                    </div>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:15px;">
+                    <div class="view-controls">
+                        <button id="btn-mindmap" class="active">Интерактив Харита</button>
+                        <button id="btn-list">Ходимлар Рўйхати</button>
+                        <button id="btn-spreadsheet">Жадвал Кўриниши</button>
+                    </div>
+                    <button id="btn-export-excel" class="btn-excel-export">
+                        📊 Excel га юклаш
+                    </button>
+                </div>
+            </header>
+
+            <div id="list-container" class="list-container hidden">
+                <div class="list-header">
+                    <h2>Ходимлар ва Калит Натижалар (KPI) Рўйхати</h2>
+                    <p>Ҳар бир ходим учун белгиланган индивидуал ва коллектив мақсадлар</p>
+                </div>
+                <div id="list-content" class="list-content"></div>
+            </div>
+
+            <div id="spreadsheet-container" class="spreadsheet-container hidden">
+                <div class="list-header">
+                    <h2>Умумий KPI Жадвали</h2>
+                    <p>Барча мақсадлар ва масъулларнинг қиёсий кўриниши</p>
+                </div>
+                <div id="spreadsheet-content" class="spreadsheet-content"></div>
+            </div>
+
+
+            <div class="mindmap-canvas-wrapper">
+                <div id="mindmap-canvas" class="mindmap-canvas">
+                    <svg id="mindmap-svg" class="mindmap-svg"></svg>
+                </div>
+            </div>
+
+            <div id="side-panel" class="side-panel">
+                <div class="panel-header">
+                    <button id="close-panel" class="close-btn">&times;</button>
+                    <h2 id="panel-title">Ходим маълумотлари</h2>
+                </div>
+                <div id="panel-body" class="panel-body">
+                    <!-- KPI details injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Password Protection Logic
+        const PASSWORD = '1980';
+        const SESSION_KEY = 'kpi_dashboard_authenticated';
+
+        function checkAuth() {
+            return sessionStorage.getItem(SESSION_KEY) === 'true';
+        }
+
+        function authenticate(password) {
+            if (password === PASSWORD) {
+                sessionStorage.setItem(SESSION_KEY, 'true');
+                return true;
+            }
+            return false;
+        }
+
+        function showApp() {
+            document.getElementById('password-overlay').classList.add('hidden');
+            document.getElementById('app-content').classList.add('visible');
+
+            // Try to load real data from JSON file
+            loadRealData();
+        }
+
+        async function loadRealData() {
+            try {
+                const response = await fetch('data/kpi-data.json');
+                if (response.ok) {
+                    const data = await response.json();
+                    window.OKR_DATA = data.OKR_DATA;
+                    window.EMPLOYEES = data.EMPLOYEES;
+                    console.log('Real data loaded successfully');
+                    // Re-initialize with real data
+                    if (typeof initMindmap === 'function') {
+                        initMindmap();
+                    }
+                }
+            } catch (e) {
+                console.log('Using masked demo data');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Check if already authenticated
+            if (checkAuth()) {
+                showApp();
+                return;
+            }
+
+            // Password form handler
+            document.getElementById('password-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const password = document.getElementById('password-input').value;
+
+                if (authenticate(password)) {
+                    showApp();
+                } else {
+                    document.getElementById('password-error').classList.add('visible');
+                    document.getElementById('password-input').value = '';
+                    document.getElementById('password-input').focus();
+
+                    setTimeout(() => {
+                        document.getElementById('password-error').classList.remove('visible');
+                    }, 3000);
+                }
+            });
+
+            // Auto-focus password input
+            document.getElementById('password-input').focus();
+        });
+    </script>
+</body>
+
+</html>
