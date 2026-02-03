@@ -7,22 +7,22 @@ window.OKR_DATA = [
         keyResults: [
             {
                 id: 1, text: "Ижтимоий тармоқлардаги қамровни 500 мингга етказиш", target: 500000, unit: "кўриш", assignedTo: [
-                    { name: "Ходим А", type: "principal" },
-                    { name: "Ходим Б", type: "helping", contribution: "Визуал эффектли видеолар", quota: 10, quotaUnit: "видео / ой" },
-                    { name: "Ходим В", type: "helping", contribution: "Монтаж ва техник ишлов", quota: 25, quotaUnit: "reels / ой" },
-                    { name: "Ходим Г", type: "helping", contribution: "Монтаж ва техник ишлов", quota: 25, quotaUnit: "reels / ой" }
+                    { name: "СММ Менежер", type: "principal" },
+                    { name: "Турахмат", type: "helping", contribution: "Визуал эффектли видеолар", quota: 10, quotaUnit: "видео / ой" },
+                    { name: "Обиджон", type: "helping", contribution: "Монтаж ва техник ишлов", quota: 25, quotaUnit: "reels / ой" },
+                    { name: "Ислом", type: "helping", contribution: "Монтаж ва техник ишлов", quota: 25, quotaUnit: "reels / ой" }
                 ]
             },
             {
                 id: 2, text: "Постлар орқали 70 минг нафар қизиқувчини аниқлаш (Лидлар)", target: 70000, unit: "нафар", assignedTo: [
-                    { name: "Ходим А", type: "principal" },
-                    { name: "Ходим Д", type: "helping", contribution: "Визуал материаллар", quota: 40, quotaUnit: "дизайн / ой" }
+                    { name: "СММ Менежер", type: "principal" },
+                    { name: "Рисолатхон", type: "helping", contribution: "Визуал материаллар", quota: 40, quotaUnit: "дизайн / ой" }
                 ]
             },
             {
                 id: 3, text: "Телеграм канали аудиториясини 15 мингга етказиш", target: 15000, unit: "обуначи", assignedTo: [
-                    { name: "Ходим А", type: "principal" },
-                    { name: "Ходим Е", type: "helping", contribution: "PR қўллаб-қувватлаш", quota: 10, quotaUnit: "мақола / ой" }
+                    { name: "СММ Менежер", type: "principal" },
+                    { name: "Озода", type: "helping", contribution: "PR қўллаб-қувватлаш", quota: 10, quotaUnit: "мақола / ой" }
                 ]
             }
         ]
@@ -34,21 +34,21 @@ window.OKR_DATA = [
         keyResults: [
             {
                 id: 5, text: "LinkedIn аудиториясини 15 мингга етказиш", target: 15000, unit: "нафар", assignedTo: [
-                    { name: "Ходим Е", type: "principal" },
-                    { name: "Ходим А", type: "helping", contribution: "Техник юритиш", quota: 60, quotaUnit: "пост / ой" }
+                    { name: "Озода", type: "principal" },
+                    { name: "СММ Менежер", type: "helping", contribution: "Техник юритиш", quota: 60, quotaUnit: "пост / ой" }
                 ]
             },
             {
                 id: 6, text: "Нуфузли хорижий ОАВларда 5 та мақола чоп этиш", target: 5, unit: "мақола", assignedTo: [
-                    { name: "Ходим Е", type: "principal" },
-                    { name: "Ходим Д", type: "helping", contribution: "Инфографикалар", quota: 15, quotaUnit: "слайд / ой" },
-                    { name: "Ходим Б", type: "helping", contribution: "Видео интервьюлар", quota: 5, quotaUnit: "ролик / ой" }
+                    { name: "Озода", type: "principal" },
+                    { name: "Рисолатхон", type: "helping", contribution: "Инфографикалар", quota: 15, quotaUnit: "слайд / ой" },
+                    { name: "Турахмат", type: "helping", contribution: "Видео интервьюлар", quota: 5, quotaUnit: "ролик / ой" }
                 ]
             },
             {
                 id: 7, text: "Instagram орқали IT Park резидентлигига 20 минг қизиқувчини жалб қилиш", target: 20000, unit: "нафар", assignedTo: [
-                    { name: "Ходим А", type: "principal" },
-                    { name: "Ходим Д", type: "helping", contribution: "Instagram учун дизайн", quota: 30, quotaUnit: "креатив / ой" }
+                    { name: "СММ Менежер", type: "principal" },
+                    { name: "Рисолатхон", type: "helping", contribution: "Instagram учун дизайн", quota: 30, quotaUnit: "креатив / ой" }
                 ]
             }
         ]
@@ -60,14 +60,14 @@ window.OKR_DATA = [
         keyResults: [
             {
                 id: 9, text: "Ижтимоий тармоқларда 700 минг кўришлар сонига эришиш", target: 700000, unit: "кўриш", assignedTo: [
-                    { name: "Ходим А", type: "principal" },
-                    { name: "Ходим Ж", type: "helping", contribution: "Қамров таҳлили", quota: 12, quotaUnit: "ҳисобот / ой" }
+                    { name: "СММ Менежер", type: "principal" },
+                    { name: "Паризода", type: "helping", contribution: "Қамров таҳлили", quota: 12, quotaUnit: "ҳисобот / ой" }
                 ]
             },
             {
                 id: 10, text: "Онлайн хизматларга қизиқиш билдирганларни 500 мингга етказиш", target: 500000, unit: "нафар", assignedTo: [
-                    { name: "Ходим А", type: "principal" },
-                    { name: "Ходим Ж", type: "helping", contribution: "Конверсия таҳлили", quota: 12, quotaUnit: "ҳисобот / ой" }
+                    { name: "СММ Менежер", type: "principal" },
+                    { name: "Паризода", type: "helping", contribution: "Конверсия таҳлили", quota: 12, quotaUnit: "ҳисобот / ой" }
                 ]
             }
         ]
@@ -79,14 +79,14 @@ window.OKR_DATA = [
         keyResults: [
             {
                 id: 11, text: "IT йўналишида 12 та йирик тадбир ташкил этиш", target: 12, unit: "тадбир", assignedTo: [
-                    { name: "Ходим З", type: "principal" },
-                    { name: "Ходим Е", type: "helping", contribution: "Медиа ёритилиши", quota: 24, quotaUnit: "пресс-релиз / ой" }
+                    { name: "Зиеда", type: "principal" },
+                    { name: "Озода", type: "helping", contribution: "Медиа ёритилиши", quota: 24, quotaUnit: "пресс-релиз / ой" }
                 ]
             },
             {
                 id: 12, text: "Амбассадорлар тармоғини 50 нафарга кенгайтириш", target: 50, unit: "нафар", assignedTo: [
-                    { name: "Ходим З", type: "principal" },
-                    { name: "Ходим А", type: "helping", contribution: "Амбассадорлар контенти", quota: 50, quotaUnit: "reels / ой" }
+                    { name: "Зиеда", type: "principal" },
+                    { name: "СММ Менежер", type: "helping", contribution: "Амбассадорлар контенти", quota: 50, quotaUnit: "reels / ой" }
                 ]
             }
         ]
@@ -98,8 +98,8 @@ window.OKR_DATA = [
         keyResults: [
             {
                 id: 13, text: "OKR режаларини 95% бажариш", target: 95, unit: "%", assignedTo: [
-                    { name: "Раҳбар", type: "principal" },
-                    { name: "Ходим Ж", type: "helping", contribution: "Ҳафталик мониторинг", quota: 24, quotaUnit: "мониторинг / ой" }
+                    { name: "Камола Шавкатовна", type: "principal" },
+                    { name: "Паризода", type: "helping", contribution: "Ҳафталик мониторинг", quota: 24, quotaUnit: "мониторинг / ой" }
                 ]
             }
         ]
@@ -107,13 +107,13 @@ window.OKR_DATA = [
 ];
 
 window.EMPLOYEES = [
-    { id: "head", name: "Раҳбар", role: "Бўлим бошлиғи (Раҳбар)", avatar: "👑" },
-    { id: "emp_a", name: "Ходим А", role: "SMM менежер", avatar: "📱" },
-    { id: "emp_b", name: "Ходим Б", role: "Видео контент яратувчи", avatar: "🎥" },
-    { id: "emp_c", name: "Ходим В", role: "Видеомонтажчи", avatar: "✂️" },
-    { id: "emp_d", name: "Ходим Д", role: "График дизайнер", avatar: "🎨" },
-    { id: "emp_e", name: "Ходим Е", role: "PR менежер", avatar: "📢" },
-    { id: "emp_f", name: "Ходим Ж", role: "Маълумотлар таҳлилчиси", avatar: "📊" },
-    { id: "emp_g", name: "Ходим З", role: "Тадбирлар менежери", avatar: "✨" },
-    { id: "emp_h", name: "Ходим Г", role: "Видеомонтажчи", avatar: "🎬" }
+    { id: "head", name: "Камола Шавкатовна", role: "Бўлим бошлиғи (Раҳбар)", avatar: "👑" },
+    { id: "emp_a", name: "СММ Менежер", role: "SMM менежер", avatar: "📱" },
+    { id: "emp_b", name: "Турахмат", role: "Видео контент яратувчи", avatar: "🎥" },
+    { id: "emp_c", name: "Обиджон", role: "Видеомонтажчи", avatar: "✂️" },
+    { id: "emp_d", name: "Рисолатхон", role: "График дизайнер", avatar: "🎨" },
+    { id: "emp_e", name: "Озода", role: "PR менежер", avatar: "📢" },
+    { id: "emp_f", name: "Паризода", role: "Маълумотлар таҳлилчиси", avatar: "📊" },
+    { id: "emp_g", name: "Зиеда", role: "Тадбирлар менежери", avatar: "✨" },
+    { id: "emp_h", name: "Ислом", role: "Видеомонтажчи", avatar: "🎬" }
 ];
